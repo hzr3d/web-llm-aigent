@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+langchain
+langchain-openai
+langchain-community
+sqlalchemy
+psycopg2-binary
+psycopg
+aiofiles
+python-dotenv
+requests
+Jinja2
+python-multipart
+watchfiles
+websockets

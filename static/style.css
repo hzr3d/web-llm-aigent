@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+:root {
+    --bg-color: #121212;
+    --primary-color: #1e1e1e;
+    --secondary-color: #2e2e2e;
+    --text-color: #e0e0e0;
+    --accent-color: #007bff;
+    --border-color: #444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 1080px; /* 10% reduction from 1200px */
+    height: 95vh;
+    background-color: var(--primary-color);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    background-color: var(--secondary-color);
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex; /* Use flexbox for header */
+    justify-content: center; /* Center the content within the header */
+    align-items: center;
+}
+
+.header-content {
+    display: grid; /* Use CSS Grid */
+    grid-template-columns: 1fr auto 1fr; /* Flexible left, auto-sized middle (for h1), flexible right */
+    align-items: center;
+    width: 100%;
+    max-width: 1026px; /* 10% reduction from 1140px */
+    padding: 0 10px;
+    box-sizing: border-box; /* Ensure padding is included in width calculation */
+}
+
+.header-content h1 {
+    grid-column: 2; /* Place h1 in the middle column */
+    text-align: center; /* Ensure text within h1 is centered */
+    font-size: 1.5rem; /* Re-apply font-size and weight for h1 */
+    font-weight: 500;
+}
+
+.header-content .logo {
+    grid-column: 3; /* Place logo in the rightmost column */
+    justify-self: end; /* Align logo to the end of its grid column */
+    height: 40px; /* Adjust logo size as needed */
+    width: auto;
+}
+
+.chat-box {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* For webkit browsers */
+.chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+.chat-box::-webkit-scrollbar-track {
+    background: var(--primary-color);
+}
+.chat-box::-webkit-scrollbar-thumb {
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+    border: 2px solid var(--primary-color);
+}
+
+.message {
+    max-width: 100%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    line-height: 1.5;
+}
+
+.user-message {
+    background-color: var(--accent-color);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+}
+
+.agent-message {
+    background-color: var(--secondary-color);
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+    white-space: pre-wrap; /* Preserve whitespace and newlines */
+}
+
+.loading-indicator {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #888;
+}
+
+.loading-indicator .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #888;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loading-indicator .dot:nth-child(1) { animation-delay: -0.32s; }
+.loading-indicator .dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}
+
+
+footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 12px;
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+#user-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+button {
+    padding: 12px 20px;
+    background-color: var(--accent-color);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
